@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using System.CommandLine;
 using System.Reflection;
 using Serilog;
 internal static class Extensions
@@ -31,9 +33,11 @@ internal static class Extensions
     internal static IConfigurationBuilder AddApplicationSettings(this IConfigurationBuilder builder)
     {
         var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
+        var basePath = AppContext.BaseDirectory;
 
         return builder
-            .AddJsonFile("appsettings.json")
+            .SetBasePath(basePath)
+            .AddJsonFile("appsettings.json", optional: true)
             .AddJsonFile($"appsettings.{environment}.json", optional: true);
     }
 
@@ -46,16 +50,23 @@ internal static class Extensions
 
     internal static IServiceCollection AddLogging(this IServiceCollection services, IConfiguration configuration)
     {
+        var loggerConfiguration = new LoggerConfiguration()
+            .MinimumLevel.Information()
+            .WriteTo.Console()
+            .ReadFrom.Configuration(configuration);
+
         return services.AddLogging(builder => builder
-            .AddSerilog(new LoggerConfiguration()
-                .ReadFrom.Configuration(configuration)
-                .CreateLogger(), dispose: true));
+            .AddSerilog(loggerConfiguration.CreateLogger(), dispose: true));
     }
 
     internal static IServiceCollection AddServices(this IServiceCollection services)
     {
         return services
-            // Add services here
+            .AddSingleton(sp => sp.GetRequiredService<IOptions<ProgramOptions>>().Value)
+            .AddSingleton<IMboxMessageSplitter, MboxMessageSplitter>()
+            .AddSingleton<IEmlWriter, FileSystemEmlWriter>()
+            .AddSingleton<IMailboxConverter, MailboxConverter>()
+            .AddSingleton(static sp => ConvertCommand.Create(sp))
             .AddTransient<Main>();
     }
 }

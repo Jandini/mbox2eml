@@ -1,4 +1,5 @@
-﻿internal class ProgramOptions
+﻿internal sealed class ProgramOptions
 {
-    public string HelloWorld { get; set; }
+    public int FileNamePadding { get; set; } = 6;
+    public int ProgressLogInterval { get; set; } = 100;
 }

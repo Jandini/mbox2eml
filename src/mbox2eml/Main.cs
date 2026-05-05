@@ -1,13 +1,10 @@
-﻿using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Logging;
+﻿using System.CommandLine;
 
-internal class Main(ILogger<Main> logger, IOptions<ProgramOptions> options)
+internal sealed class Main(RootCommand rootCommand)
 {
-    private readonly ProgramOptions _options = options.Value;
-
-    public async Task RunAsync(CancellationToken cancellationToken = default)
-    {      
-        logger.LogInformation("{0}", _options.HelloWorld);
-        await Task.Delay(0, cancellationToken);
+    public Task<int> RunAsync(string[] args, CancellationToken cancellationToken = default)
+    {
+        var parseResult = rootCommand.Parse(args);
+        return parseResult.InvokeAsync();
     }
 }

@@ -1,6 +1,6 @@
 ﻿// Created with JandaBox http://github.com/Jandini/JandaBox
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 try
@@ -24,7 +24,7 @@ try
         using var cancellationTokenSource = serviceProvider.GetCancellationTokenSource();
         var main = serviceProvider.GetRequiredService<Main>();
 
-        await main.RunAsync(cancellationTokenSource.Token);
+        await main.RunAsync(args, cancellationTokenSource.Token);
         return 0;
     }
     catch (Exception ex)
