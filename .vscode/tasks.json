@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+			"label": "build_Solution",
+			"type": "dotnet",
+			"task": "build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [],
+		},
+		{
+            "label": "build_mbox2eml",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/src/mbox2eml/mbox2eml.csproj"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
