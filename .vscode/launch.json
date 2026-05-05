@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "mbox2eml Solution (Debug)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build_Solution",
+            "program": "${workspaceFolder}/src/mbox2eml/bin/Debug/net8.0/mbox2eml.dll",
+            "cwd": "${workspaceFolder}/src/mbox2eml/bin/Debug/net8.0",
+            "args": [],            
+        },
+        {
+            "name": "mbox2eml Project (Debug)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build_mbox2eml",
+            "program": "${workspaceFolder}/src/mbox2eml/bin/Debug/net8.0/mbox2eml.dll",
+            "cwd": "${workspaceFolder}/src/mbox2eml/bin/Debug/net8.0",
+            "args": [],            
+        }
+     ]
+}

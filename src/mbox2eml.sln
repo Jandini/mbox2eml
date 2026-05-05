@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.32014.148
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("FAE04EC0-301F-11D3-BF4B-00C04F79EFBC") = "mbox2eml", "mbox2eml\mbox2eml.csproj", "{75CE210A-410E-4722-9A97-7C78F37BEF14}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{75CE210A-410E-4722-9A97-7C78F37BEF14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75CE210A-410E-4722-9A97-7C78F37BEF14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75CE210A-410E-4722-9A97-7C78F37BEF14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75CE210A-410E-4722-9A97-7C78F37BEF14}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {55223A04-5BF6-4936-8A6B-11366FA5FCCA}
+	EndGlobalSection
+EndGlobal
